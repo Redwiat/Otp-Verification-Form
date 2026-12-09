@@ -1,58 +1,65 @@
-# OTP Verification Form in HTML, CSS and JavaScript
+# Verification Form Kit
 
-A small collection of one-time password (OTP) input designs for login, email verification and two-step verification screens. Built with plain HTML, CSS and JavaScript, without a package manager or external dependencies.
+Free, standalone OTP, two-factor authentication and account verification UI templates in HTML, CSS and JavaScript. Download a single file, open it in your browser, and adapt it to your application. No package manager, external fonts, API keys or paid account required.
 
-[Open the demo](https://redwiat.github.io/Otp-Verification-Form/) (requires GitHub Pages to be enabled) · [Report an issue](https://github.com/Redwiat/Otp-Verification-Form/issues)
+[Template gallery](https://redwiat.github.io/Otp-Verification-Form/gallery.html) (GitHub Pages must be enabled) · [Interactive OTP playground](https://redwiat.github.io/Otp-Verification-Form/) · [Template manifest](manifest.json) · [Integration guide](docs/integration.md)
 
-## Pick a design
+## Template library
 
-| Design | Use case |
-| --- | --- |
-| Classic | General account verification |
-| Minimal | A simple sign-in flow |
-| Split panel | A branded verification screen |
-| Dark | Dark-themed applications |
-| Compact | Small layouts and embedded forms |
-| Original green | Updated version of the original design |
+| Template | Type | File |
+| --- | --- | --- |
+| Email verification | Email, 6 digits | [HTML](templates/email-classic.html) |
+| Minimal email code | Email, 6 digits | [HTML](templates/email-minimal.html) |
+| Mobile SMS code | SMS, 4 digits | [HTML](templates/sms-mobile.html) |
+| Split-panel SMS | SMS, 6 digits | [HTML](templates/sms-split.html) |
+| Dark authenticator | Authenticator, 6 digits | [HTML](templates/authenticator-dark.html) |
+| Console authenticator | Authenticator, 6 digits | [HTML](templates/authenticator-console.html) |
+| Eight-digit code | OTP, 8 digits | [HTML](templates/eight-digit.html) |
+| Checkout verification | OTP, 6 digits | [HTML](templates/checkout-code.html) |
+| New device verification | OTP, 6 digits | [HTML](templates/new-device.html) |
+| Original green | OTP, 4 digits | [HTML](templates/green-original.html) |
+| Compact code form | OTP, 6 digits | [HTML](templates/compact-otp.html) |
+| High-contrast code | OTP, 6 digits | [HTML](templates/high-contrast.html) |
+| Recovery code | Recovery | [HTML](templates/recovery-code.html) |
+| Dark recovery code | Recovery | [HTML](templates/recovery-dark.html) |
+| Email sign-in link | Link | [HTML](templates/magic-link.html) |
+| Password reset request | Link | [HTML](templates/password-reset.html) |
+| Email change request | Link | [HTML](templates/email-change.html) |
+| Passkey prompt | Passkey | [HTML](templates/passkey-prompt.html) |
 
-Each layout supports 4, 6 and 8 digits. For example, append `?variant=dark&length=6` to the demo URL to open the dark six-digit form.
+The separate playground has six switchable designs and three OTP lengths (18 combinations). The gallery has 18 individual HTML files covering email and SMS codes, authenticator codes, recovery codes, email-link requests and a passkey prompt.
 
-## What the example does
+## Quick start
 
-- Uses a native text input with a numeric mobile keyboard and one-time-code autocomplete hints.
-- Accepts pasted codes, including codes formatted with spaces or hyphens.
-- Keeps leading zeroes and filters non-numeric characters.
-- Shows success and error feedback, and a 30-second resend countdown.
-- Includes visible keyboard focus, a labelled input and live status messages.
-- Runs locally without a server, API key, font download or JavaScript framework.
+1. Download the repository using **Code → Download ZIP**, or clone it:
+   `git clone https://github.com/Redwiat/Otp-Verification-Form.git`
+2. Open `gallery.html` to browse and download templates, or `index.html` to use the playground.
+3. Copy a file from `templates/` into your own project. Each file includes its styles and demo behavior.
 
-## Run locally
+The UI examples use native inputs, labels, keyboard focus, paste handling, numeric keyboard hints, and status announcements. The code examples support leading zeroes and a sample resend countdown where relevant.
 
-```sh
-git clone https://github.com/Redwiat/Otp-Verification-Form.git
-cd Otp-Verification-Form
-```
+## Connect to your application
 
-Open `index.html` in your browser. Select a design and code length, then use the demo code shown beside the preview.
+Read the [integration guide](docs/integration.md) for a provider-neutral API contract and production security requirements. The [machine-readable manifest](manifest.json) and [project guidance](AGENTS.md) make templates easy to discover and adapt with coding tools.
 
-## Use in your own project
+**These are UI demonstrations, not real authentication.** They do not send messages, issue or verify real codes, request device credentials, or authenticate accounts. Never use demo comparisons in production. Never paste real credentials into a demo.
 
-The example consists of three files:
+## Repository structure
 
-- `index.html` — page and form markup.
-- `style.css` — layouts, theme variables and responsive styling.
-- `script.js` — numeric input, demo verification, resend countdown and theme selection.
+- `templates/`: 18 independent HTML templates.
+- `gallery.html`: searchable template library.
+- `manifest.json`: template metadata.
+- `index.html`, `style.css`, `script.js`: interactive OTP playground.
+- `docs/integration.md`: integration and security guidance.
+- `tests/check.mjs`: structural and input-helper checks.
+- `AGENTS.md`: project conventions for contributors and coding tools.
 
-Choose a layout using the `data-variant` attribute on the stage element and adapt the CSS custom properties to your brand. Keep the input label and status region when integrating the form.
+Run the checks with a recent Node.js version: `node --test tests/check.mjs`.
 
-### Important: this is a UI demo, not an authentication system
+## License
 
-The example compares against a publicly displayed test code. It does not send SMS or email, create sessions, or secure an account. In production, generate and verify codes on your server; bind them to a session or account, expire them, limit verification and resend attempts, and invalidate a code after use. The browser countdown is not a security control.
+MIT. Free for personal and commercial use, including modification and redistribution under the license terms. Preserve the copyright and license notice. See [LICENSE](LICENSE). Original project branding: [Ocoxe](https://ocoxe.com).
 
 ## Contributing
 
-Bug reports and small, focused improvements are welcome. Describe the browser and device if reporting an input or layout issue. Please do not include real OTPs or personal information in issues.
-
-## License and credits
-
-The original README described this project as MIT licensed, but the license file is missing from the repository. Confirm the applicable license and attribution before redistributing. Original project branding: [Ocoxe](https://ocoxe.com).
+Report bugs with a browser, device, template name and steps to reproduce. Do not include real codes, tokens or personal data. Small, practical contributions are welcome.

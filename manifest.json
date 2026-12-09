@@ -1,0 +1,207 @@
+{
+  "name": "Verification Form Kit",
+  "version": "2.0.0-preview",
+  "license": "MIT",
+  "runtime": "standalone HTML/CSS/JS",
+  "demoOnly": true,
+  "templates": [
+    {
+      "id": "email-classic",
+      "title": "Email verification",
+      "category": "Email",
+      "mode": "code",
+      "length": 6,
+      "theme": "paper",
+      "heading": "Verify your email",
+      "description": "Enter the code from your verification email.",
+      "file": "templates/email-classic.html"
+    },
+    {
+      "id": "email-minimal",
+      "title": "Minimal email code",
+      "category": "Email",
+      "mode": "code",
+      "length": 6,
+      "theme": "minimal",
+      "heading": "Confirm your email",
+      "description": "Enter the code to confirm your email address.",
+      "file": "templates/email-minimal.html"
+    },
+    {
+      "id": "sms-mobile",
+      "title": "Mobile SMS code",
+      "category": "SMS",
+      "mode": "code",
+      "length": 4,
+      "theme": "mobile",
+      "heading": "Verify your phone",
+      "description": "Enter the four-digit code from your text message.",
+      "file": "templates/sms-mobile.html"
+    },
+    {
+      "id": "sms-split",
+      "title": "Split-panel SMS",
+      "category": "SMS",
+      "mode": "code",
+      "length": 6,
+      "theme": "split",
+      "heading": "Check your messages",
+      "description": "Enter the six-digit code from your phone.",
+      "file": "templates/sms-split.html"
+    },
+    {
+      "id": "authenticator-dark",
+      "title": "Dark authenticator",
+      "category": "Authenticator",
+      "mode": "code",
+      "length": 6,
+      "theme": "dark",
+      "heading": "Open your authenticator",
+      "description": "Enter the current code from your authenticator app.",
+      "file": "templates/authenticator-dark.html"
+    },
+    {
+      "id": "authenticator-console",
+      "title": "Console authenticator",
+      "category": "Authenticator",
+      "mode": "code",
+      "length": 6,
+      "theme": "console",
+      "heading": "Two-step verification",
+      "description": "Enter the current code from your authenticator app.",
+      "file": "templates/authenticator-console.html"
+    },
+    {
+      "id": "eight-digit",
+      "title": "Eight-digit code",
+      "category": "OTP",
+      "mode": "code",
+      "length": 8,
+      "theme": "paper",
+      "heading": "Enter your security code",
+      "description": "Enter the eight-digit code to continue.",
+      "file": "templates/eight-digit.html"
+    },
+    {
+      "id": "checkout-code",
+      "title": "Checkout verification",
+      "category": "OTP",
+      "mode": "code",
+      "length": 6,
+      "theme": "warm",
+      "heading": "Confirm your request",
+      "description": "Enter the verification code to continue checkout.",
+      "file": "templates/checkout-code.html"
+    },
+    {
+      "id": "new-device",
+      "title": "New device verification",
+      "category": "OTP",
+      "mode": "code",
+      "length": 6,
+      "theme": "split",
+      "heading": "Confirm this device",
+      "description": "Enter the code from your trusted device or email.",
+      "file": "templates/new-device.html"
+    },
+    {
+      "id": "green-original",
+      "title": "Original green",
+      "category": "OTP",
+      "mode": "code",
+      "length": 4,
+      "theme": "green",
+      "heading": "Enter your OTP",
+      "description": "Enter the four-digit verification code.",
+      "file": "templates/green-original.html"
+    },
+    {
+      "id": "compact-otp",
+      "title": "Compact code form",
+      "category": "OTP",
+      "mode": "code",
+      "length": 6,
+      "theme": "compact",
+      "heading": "Verification code",
+      "description": "Enter the six-digit code to continue.",
+      "file": "templates/compact-otp.html"
+    },
+    {
+      "id": "high-contrast",
+      "title": "High-contrast code",
+      "category": "OTP",
+      "mode": "code",
+      "length": 6,
+      "theme": "contrast",
+      "heading": "Enter verification code",
+      "description": "Enter your six-digit code.",
+      "file": "templates/high-contrast.html"
+    },
+    {
+      "id": "recovery-code",
+      "title": "Recovery code",
+      "category": "Recovery",
+      "mode": "recovery",
+      "length": 0,
+      "theme": "minimal",
+      "heading": "Use a recovery code",
+      "description": "Enter an unused recovery code from your saved list.",
+      "file": "templates/recovery-code.html"
+    },
+    {
+      "id": "recovery-dark",
+      "title": "Dark recovery code",
+      "category": "Recovery",
+      "mode": "recovery",
+      "length": 0,
+      "theme": "dark",
+      "heading": "Recover account access",
+      "description": "Enter an unused recovery code.",
+      "file": "templates/recovery-dark.html"
+    },
+    {
+      "id": "magic-link",
+      "title": "Email sign-in link",
+      "category": "Link",
+      "mode": "email",
+      "length": 0,
+      "theme": "paper",
+      "heading": "Sign in with email",
+      "description": "Enter your email address to request a sign-in link.",
+      "file": "templates/magic-link.html"
+    },
+    {
+      "id": "password-reset",
+      "title": "Password reset request",
+      "category": "Link",
+      "mode": "email",
+      "length": 0,
+      "theme": "warm",
+      "heading": "Reset your password",
+      "description": "Enter the email associated with your account.",
+      "file": "templates/password-reset.html"
+    },
+    {
+      "id": "email-change",
+      "title": "Email change request",
+      "category": "Link",
+      "mode": "email",
+      "length": 0,
+      "theme": "split",
+      "heading": "Update your email",
+      "description": "Enter the new email address you want to verify.",
+      "file": "templates/email-change.html"
+    },
+    {
+      "id": "passkey-prompt",
+      "title": "Passkey prompt",
+      "category": "Passkey",
+      "mode": "passkey",
+      "length": 0,
+      "theme": "console",
+      "heading": "Sign in with a passkey",
+      "description": "Use your device's supported sign-in method.",
+      "file": "templates/passkey-prompt.html"
+    }
+  ]
+}
