@@ -1,32 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OTP Verification Form - Ocoxe</title>
-    <link rel="stylesheet" href="style.css" />
-    <!-- Boxicons CSS -->
-         <!-- Standard favicon -->
-    <link rel="icon" href="https://raw.githubusercontent.com/Redwiat/redwiat.github.io/main/favicon-redwiat.png" type="image/x-icon">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <div class="container">
-      <header>
-        <i class="bx bxs-check-shield"></i>
-      </header>
-      <h4>Enter OTP Code</h4>
-      <form action="#">
-        <div class="input-field">
-          <input type="number" />
-          <input type="number" disabled />
-          <input type="number" disabled />
-          <input type="number" disabled />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTP Verification Form — HTML, CSS & JavaScript Examples</title>
+  <meta name="description" content="Try six responsive OTP verification form designs with 4, 6 or 8 digit inputs, paste support, resend countdowns and keyboard accessibility. No framework required.">
+  <meta property="og:title" content="OTP Verification Form — Six Vanilla JavaScript Examples">
+  <meta property="og:description" content="Explore customizable one-time password input designs for login and two-step verification.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f5f2">
+  <link rel="canonical" href="https://redwiat.github.io/Otp-Verification-Form/">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./">OTP Form <span> / Examples</span></a><div><a href="gallery.html">18 standalone templates</a> · <a href="https://github.com/Redwiat/Otp-Verification-Form">Source on GitHub ↗</a></div></header>
+  <main class="page">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">HTML / CSS / JavaScript</p>
+      <h1 id="title">One-time password forms.</h1>
+      <p>Six ways to handle a small but important moment in sign-in. Try the layouts, enter a code, or paste all digits at once.</p>
+      <div class="controls">
+        <label for="variant">Form design<select id="variant">
+          <option value="classic">01 — Classic</option><option value="minimal">02 — Minimal</option><option value="split">03 — Split panel</option><option value="dark">04 — Dark</option><option value="compact">05 — Compact</option><option value="original">06 — Original green</option>
+        </select></label>
+        <label for="length">Code length<select id="length"><option value="4">4 digits</option><option value="6" selected>6 digits</option><option value="8">8 digits</option></select></label>
+      </div>
+      <p class="demo-note"><strong>Demo only.</strong> Try the code <code id="example">123456</code>. No message is sent and no real authentication takes place.</p>
+    </section>
+    <section class="preview" aria-label="Interactive OTP preview">
+      <div class="preview-top"><span>INTERACTIVE PREVIEW</span><span id="variant-name">Classic</span></div>
+      <div class="stage" id="stage" data-variant="classic">
+        <div class="panel">
+          <div class="panel-intro">
+            <svg class="mark" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="10" stroke="currentColor"/><path d="M14 20v-4a7 7 0 0 1 14 0v4M13 20h16v12H13zM21 24v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="step">ACCOUNT VERIFICATION</p>
+            <h2>Check your code</h2>
+            <p id="hint">Enter the 6-digit verification code to continue.</p>
+          </div>
+          <form id="otp-form" novalidate>
+            <label for="otp">Verification code</label>
+            <input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" maxlength="6" aria-describedby="hint status" required>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <button id="verify" type="submit" disabled>Verify code</button>
+            <div class="resend"><span>Didn't get a code?</span> <button type="button" id="resend" disabled>Resend in 30s</button></div>
+          </form>
         </div>
-        <button>Verify OTP</button>
-      </form>
-    </div>
-  </body>
+      </div>
+    </section>
+    <section class="notes" aria-labelledby="details"><h2 id="details">Made for real interfaces</h2><p>Use the native input for mobile keyboard, autofill and paste support. Connect your own server-side verification endpoint before using the form in production. Never validate a real OTP in browser JavaScript.</p><a href="https://github.com/Redwiat/Otp-Verification-Form#readme">Read the implementation notes ↗</a></section>
+  </main>
+  <footer><span>Maintained by <a href="https://github.com/Redwiat">Redwiat</a></span><span>Original project: <a href="https://ocoxe.com">Ocoxe</a></span></footer>
+</body>
 </html>

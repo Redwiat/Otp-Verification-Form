@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const root=new URL("../",import.meta.url);
+const read=p=>readFileSync(new URL(p,root),"utf8");
+const manifest=JSON.parse(read("manifest.json"));
+test("manifest has unique entries and every standalone file exists",()=>{assert.equal(new Set(manifest.templates.map(t=>t.id)).size,manifest.templates.length);for(const t of manifest.templates){const html=read(t.file);assert.match(html,/name="viewport"/);assert.match(html,/role="status"/);assert.match(html,/<style>/);assert.match(html,/Demo/);assert.doesNotMatch(html,/<script[^>]+src=/);assert.doesNotThrow(()=>new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]));}});
+test("gallery links to every template",()=>{const html=read("gallery.html");for(const t of manifest.templates)assert.ok(html.includes('href="'+t.file+'"'));});
+test("input helpers in every standalone template",()=>{for(const t of manifest.templates){const html=read(t.file);const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];const helpers=script.split('const form=document')[0];const ctx=vm.createContext({});vm.runInContext(helpers,ctx);assert.equal(ctx.normalizeCode("12-34 56",6),"123456");assert.equal(ctx.normalizeCode("000123",6),"000123");assert.equal(ctx.normalizeCode("abc123456789",4),"1234");assert.equal(ctx.normalizeCode("",8),"");assert.equal(ctx.normalizeRecovery("demo-123456"),"DEMO123456");assert.equal(ctx.isDemoMatch("code","123456",6),true);assert.equal(ctx.isDemoMatch("code","000000",6),false);assert.equal(ctx.isDemoMatch("recovery","DEMO123456",0),true);assert.equal(ctx.isDemoMatch("email","x@example.com",0),false);}});

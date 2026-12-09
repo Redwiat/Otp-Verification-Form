@@ -1,50 +1,104 @@
-const inputs = document.querySelectorAll("input"),
-  button = document.querySelector("button");
+"use strict";
 
-// iterate over all inputs
-inputs.forEach((input, index1) => {
-  input.addEventListener("keyup", (e) => {
-    // This code gets the current input element and stores it in the currentInput variable
-    // This code gets the next sibling element of the current input element and stores it in the nextInput variable
-    // This code gets the previous sibling element of the current input element and stores it in the prevInput variable
-    const currentInput = input,
-      nextInput = input.nextElementSibling,
-      prevInput = input.previousElementSibling;
+function digits(value,length){return String(value).replace(/[^0-9]/g,"").slice(0,length);}
+function demoCode(length){return "12345678".slice(0,length);}
+function matches(value,length){return value.length===length&&value===demoCode(length);}
 
-    // if the value has more than one character then clear it
-    if (currentInput.value.length > 1) {
-      currentInput.value = "";
-      return;
-    }
-    // if the next input is disabled and the current value is not empty
-    //  enable the next input and focus on it
-    if (nextInput && nextInput.hasAttribute("disabled") && currentInput.value !== "") {
-      nextInput.removeAttribute("disabled");
-      nextInput.focus();
-    }
+const byId = id => document.getElementById(id);
+const input = byId("otp"), length = byId("length"), variant = byId("variant");
+const verify = byId("verify"), resend = byId("resend"), status = byId("status");
+const stage = byId("stage");
+const variants = {classic:"Classic",minimal:"Minimal",split:"Split panel",dark:"Dark",compact:"Compact",original:"Original green"};
+let deadline = 0, timer = null;
+const count = () => Number(length.value);
 
-    // if the backspace key is pressed
-    if (e.key === "Backspace") {
-      // iterate over all inputs again
-      inputs.forEach((input, index2) => {
-        // if the index1 of the current input is less than or equal to the index2 of the input in the outer loop
-        // and the previous element exists, set the disabled attribute on the input and focus on the previous element
-        if (index1 <= index2 && prevInput) {
-          input.setAttribute("disabled", true);
-          input.value = "";
-          prevInput.focus();
-        }
-      });
-    }
-    //if the fourth input( which index number is 3) is not empty and has not disable attribute then
-    //add active class if not then remove the active class.
-    if (!inputs[3].disabled && inputs[3].value !== "") {
-      button.classList.add("active");
-      return;
-    }
-    button.classList.remove("active");
-  });
+function message(text = "", kind = "") {
+  status.textContent = text;
+  status.dataset.kind = kind;
+  input.setAttribute("aria-invalid", String(kind === "error"));
+}
+
+function syncInput() {
+  input.value = digits(input.value, count());
+  verify.disabled = input.value.length !== count();
+  message();
+}
+
+function resetLength() {
+  input.maxLength = count();
+  input.value = "";
+  byId("hint").textContent = "Enter the " + count() + "-digit verification code to continue.";
+  byId("example").textContent = demoCode(count());
+  input.placeholder = "0".repeat(count());
+  syncInput();
+}
+
+function tick() {
+  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  resend.disabled = seconds > 0;
+  resend.textContent = seconds ? "Resend in " + seconds + "s" : "Resend code";
+  if (!seconds && timer !== null) { clearInterval(timer); timer = null; }
+}
+
+function startTimer() {
+  if (timer !== null) clearInterval(timer);
+  deadline = Date.now() + 30000;
+  tick();
+  timer = setInterval(tick, 250);
+}
+
+function changeVariant() {
+  if (!Object.hasOwn(variants, variant.value)) variant.value = "classic";
+  stage.dataset.variant = variant.value;
+  byId("variant-name").textContent = variants[variant.value];
+}
+
+input.addEventListener("input", syncInput);
+input.addEventListener("paste", event => {
+  if (!event.clipboardData) return;
+  event.preventDefault();
+  const pasted = digits(event.clipboardData.getData("text"), count());
+  if (pasted.length === count()) {
+    input.value = pasted;
+  } else {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    input.value = input.value.slice(0, start) + pasted + input.value.slice(end);
+  }
+  syncInput();
 });
 
-//focus the first input which index is 0 on window load
-window.addEventListener("load", () => inputs[0].focus());
+byId("otp-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (input.value.length !== count()) {
+    message("Enter all " + count() + " digits.", "error");
+    input.focus();
+    return;
+  }
+  // This comparison is for the public demo only. Real OTPs belong on a server.
+  if (matches(input.value, count())) {
+    message("Demo code accepted. No account was authenticated.", "success");
+  } else {
+    message("That code does not match the demo code. Try again.", "error");
+    input.focus();
+    input.select();
+  }
+});
+
+resend.addEventListener("click", () => {
+  if (Date.now() < deadline) return;
+  input.value = "";
+  syncInput();
+  message("Demo code reset. No SMS or email was sent.");
+  startTimer();
+  input.focus();
+});
+variant.addEventListener("change", changeVariant);
+length.addEventListener("change", resetLength);
+
+const params = new URLSearchParams(location.search);
+if (Object.hasOwn(variants, params.get("variant"))) variant.value = params.get("variant");
+if (["4","6","8"].includes(params.get("length"))) length.value = params.get("length");
+changeVariant();
+resetLength();
+startTimer();
